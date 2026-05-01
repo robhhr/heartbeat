@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-light: #ede5d6;
+  --color-primary-dark: #161616;
+
+  --font-primary: 'Manrope', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply dark:bg-primary-dark dark:text-primary-light bg-primary-light font-primary text-primary-dark;
+  }
+}
