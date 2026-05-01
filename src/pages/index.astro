@@ -14,7 +14,7 @@ const data = await getStatus()
 const now = Math.floor(Date.now() / 1000)
 const age = data?.ts ? now - data.ts : Infinity
 
-const tier = DECAY_TIERS.find((t) => age < t.maxAge) || DECAY_TIERS.at(-1)!
+const tier = DECAY_TIERS.find(t => age < t.maxAge) || DECAY_TIERS.at(-1)!
 const status = tier.label ?? data?.message ?? 'no signal yet'
 
 const isFresh = age < 60 * 60 * 24 * 14 // one week
@@ -42,6 +42,20 @@ const isFresh = age < 60 * 60 * 24 * 14 // one week
         }
       })()
     </script>
+
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://umami.roberto.page/script.js"
+          data-website-id="f4a284c1-c4d0-4758-9300-54a0119ce12e"
+          data-do-not-track="true"
+          data-cache="true"
+        />
+      )
+    }
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
@@ -51,7 +65,7 @@ const isFresh = age < 60 * 60 * 24 * 14 // one week
   </head>
   <body class="p-4 sm:p-10">
     <main>
-      <h1 class="font-bold text-xl">roberto.rip</h1>
+      <h1 class="text-xl font-bold">roberto.rip</h1>
 
       <p class={`mt-2 text-sm ${isFresh ? '' : 'opacity-80'}`}>{status}</p>
     </main>
