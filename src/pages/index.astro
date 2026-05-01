@@ -1,7 +1,23 @@
 ---
 import '../styles/global.css'
+import {getStatus} from './api/heartbeat'
 
-const status = 'alive'
+const DECAY_TIERS = [
+  {maxAge: 60 * 60 * 24, label: null}, // 1d
+  {maxAge: 60 * 60 * 24 * 7, label: 'last seen recently...'}, // 7d
+  {maxAge: 60 * 60 * 24 * 14, label: "it's been suspiciously quiet..."}, // 14d
+  {maxAge: 60 * 60 * 24 * 30, label: 'this site is now a memorial'}, // 30d
+  {maxAge: Infinity, label: 'rest in peace'}, // 30+d
+]
+
+const data = await getStatus()
+const now = Math.floor(Date.now() / 1000)
+const age = data?.ts ? now - data.ts : Infinity
+
+const tier = DECAY_TIERS.find((t) => age < t.maxAge) || DECAY_TIERS.at(-1)!
+const status = tier.label ?? data?.message ?? 'no signal yet'
+
+const isFresh = age < 60 * 60 * 24 * 14 // one week
 ---
 
 <html lang="en">
@@ -30,11 +46,14 @@ const status = 'alive'
     <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <meta name="description" content={status} />
+    <title>roberto.rip</title>
   </head>
   <body class="p-4 sm:p-10">
-    <h1 class="font-bold">roberto.rip</h1>
+    <main>
+      <h1 class="font-bold text-xl">roberto.rip</h1>
 
-    <p class="mt-4">{status}</p>
+      <p class={`mt-2 text-sm ${isFresh ? '' : 'opacity-80'}`}>{status}</p>
+    </main>
   </body>
 </html>
