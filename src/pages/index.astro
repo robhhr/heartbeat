@@ -4,10 +4,9 @@ import {getStatus} from './api/heartbeat'
 
 const DECAY_TIERS = [
   {maxAge: 60 * 60 * 24, label: null}, // 1d
-  {maxAge: 60 * 60 * 24 * 7, label: 'last seen recently...'}, // 7d
-  {maxAge: 60 * 60 * 24 * 14, label: "it's been suspiciously quiet..."}, // 14d
-  {maxAge: 60 * 60 * 24 * 30, label: 'this site is now a memorial'}, // 30d
-  {maxAge: Infinity, label: 'rest in peace'}, // 30+d
+  {maxAge: 60 * 60 * 24 * 14, label: "last seen recently..."}, // 14d
+  {maxAge: 60 * 60 * 24 * 30, label: "it's been suspiciously quiet..."}, // 30d
+  {maxAge: Infinity, label: 'this site is now a memorial'}, // 30+d
 ]
 
 const data = await getStatus()
