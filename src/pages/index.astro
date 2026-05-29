@@ -3,8 +3,7 @@ import '../styles/global.css'
 import {getStatus} from './api/heartbeat'
 
 const DECAY_TIERS = [
-  {maxAge: 60 * 60 * 24, label: null}, // 1d
-  {maxAge: 60 * 60 * 24 * 14, label: "last seen recently..."}, // 14d
+  {maxAge: 60 * 60 * 24 * 14, label: null}, // 14d
   {maxAge: 60 * 60 * 24 * 30, label: "it's been suspiciously quiet..."}, // 30d
   {maxAge: Infinity, label: 'this site is now a memorial'}, // 30+d
 ]
@@ -16,7 +15,7 @@ const age = data?.ts ? now - data.ts : Infinity
 const tier = DECAY_TIERS.find(t => age < t.maxAge) || DECAY_TIERS.at(-1)!
 const status = tier.label ?? data?.message ?? 'no signal yet'
 
-const isFresh = age < 60 * 60 * 24 * 14 // one week
+const isFresh = age < 60 * 60 * 24 * 14
 ---
 
 <html lang="en">
