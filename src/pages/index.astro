@@ -21,25 +21,6 @@ const isFresh = age < 60 * 60 * 24 * 14
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      ;(() => {
-        try {
-          const theme = localStorage.getItem('theme')
-          const prefersDark = window.matchMedia(
-            '(prefers-color-scheme: dark)',
-          ).matches
-          const shouldUseDark = theme === 'dark' || (!theme && prefersDark)
-          if (shouldUseDark) {
-            document.documentElement.classList.add('dark')
-          }
-        } catch (e) {
-          // use system pref
-          if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.classList.add('dark')
-          }
-        }
-      })()
-    </script>
 
     {
       import.meta.env.PROD && (
